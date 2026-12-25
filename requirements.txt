@@ -1,0 +1,5 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+python-multipart==0.0.32
+requests==2.34.2
+av==19.1.0
