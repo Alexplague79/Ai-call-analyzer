@@ -25,7 +25,7 @@ def env(name, default=""):
 ROUTERAI_BASE_URL = "https://routerai.ru/api/v1"
 ANALYSIS_MODEL = "deepseek/deepseek-v4.1-flash-1017"
 ASSEMBLY_BASE = "https://api.assemblyai.com/v2"
-ROUTERAI_KEY = env("UI_OPENAI_KEY")
+ROUTERAI_KEY = env("UI_ROUTERAI_KEY")
 ASSEMBLY_KEY = env("ASSEMBLY_API")
 APP_TOKEN = env("UI_APP_TOKEN")
 ALLOWED_ORIGINS = [origin.strip().rstrip("/") for origin in env("ALLOWED_ORIGINS", "*").split(",") if origin.strip()]
@@ -375,7 +375,7 @@ async def analyze(request: Request):
         return error_response("Неверный код доступа.", 401)
     if not ROUTERAI_KEY:
         return error_response(
-            "ключ не задан в переменных окружения (UI_OPENAI_KEY)", 500
+            "ключ не задан в переменных окружения (UI_ROUTERAI_KEY)", 500
         )
     text, criteria, filename = "", [], ""
     audio_bytes = None
